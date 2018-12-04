@@ -8,7 +8,6 @@
 
 - Round out snippets
 	- Edit snippets
-- Add the total processing time to each backend query log, for visibility
 - Switch to using Vue.js
 - Use Markdown formatting
 - Update search alg to use precalculated token scores
