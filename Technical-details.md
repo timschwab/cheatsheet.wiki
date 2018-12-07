@@ -100,8 +100,12 @@ four main cases (CRUD), four rare cases
 	- type in description of problem
 	- quickly finds top results - see above
 - update a snippet
-	- observe the delta and change redis accordingly
-	- push changes to remote sheet
+	- How it one day should work:
+		- observe the delta and change redis accordingly
+		- push changes to remote sheet
+	- How it currently works:
+		- Delete snippet
+		- Add new snippet
 - delete a snippet
 	- frontend: when reading the snippet, have a button that deletes it
 	- go through all the keywords in the snippet and remove it from the sets
