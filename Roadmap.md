@@ -10,6 +10,7 @@
 	- Edit snippets
 - Switch to using Vue.js
 - Use Markdown formatting
+- Create a build script so that it is an all-in-one install
 - Update search alg to use precalculated token scores
 - Use settings
 	- Settings view page
