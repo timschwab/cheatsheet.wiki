@@ -6,12 +6,12 @@
 
 # Current to-do
 
+- Switch to using Vue.js
 - Round out snippets
 	- Edit snippets
-- Switch to using Vue.js
-- Use Markdown formatting
-- Create a build script so that it is an all-in-one install
+	- Use Markdown formatting
 - Update search alg to use precalculated token scores
+- Create a build script so that it is an all-in-one install
 - Use settings
 	- Settings view page
 	- Have settings.json be used by server/add.js to generate tokens
