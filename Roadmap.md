@@ -6,7 +6,6 @@
 
 # Current to-do
 
-- Switch to using Vue.js
 - Round out snippets
 	- Edit snippets
 	- Use Markdown formatting
