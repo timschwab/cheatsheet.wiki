@@ -11,6 +11,7 @@
 	- Use Markdown formatting
 - Update search alg to use precalculated token scores
 - Create a build script so that it is an all-in-one install (finishing this will be v1.0)
+- Single File Vue Components with webpack
 - Use settings
 	- Settings view page
 	- Have settings.json be used by server/add.js to generate tokens
