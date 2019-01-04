@@ -1,8 +1,10 @@
 # Long term plan
 
-- Electron app first
-- Then a Slack app
-- Finally, a web interface
+- Electron app
+- Slack app
+- Web interface
+- Android app
+- iPhone app
 
 # Current to-do
 
