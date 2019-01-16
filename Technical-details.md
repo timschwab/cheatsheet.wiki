@@ -79,11 +79,14 @@ Next, `~~results`. This is created by the search algorithm and contains a sorted
 
 The goal is for no normal search to ever take more than 100ms.
 
-When a query is received, it is tokenized using the above process. The resulting tokens should have a precalculated sorted set of snippets and scores. So, we just combine all of those entries. If the search query had two tokens, the command would look like this: `ZUNIONSTORE ~~results 2 [first token]-scores [second token]-scores`. (Time complexity: O(N)+O(M log(M)) with N being the sum of the sizes of the input sorted sets, and M being the number of elements in the resulting sorted set.)
+When a query is received, it is tokenized using the above process. The resulting tokens should have a precalculated sorted set of snippets and scores. So, we just combine all of those entries. If the search query had two tokens, the command would look like this: `ZUNIONSTORE ~~results 2 [first token]-scores [second token]-scores`.
+* Time complexity: O(N)+O(M log(M)) with N being the sum of the sizes of the input token score sorted sets, and M being the number of elements in the resulting ~~results sorted set.
 
-Get the resulting snippet indices with this command: `ZREVRANGEBYSCORE ~~results +inf 1 WITHSCORES LIMIT 25`. (Time complexity: O(log(N)) with N being the number of elements in the sorted set.)
+Get the resulting snippet indices with this command: `ZREVRANGEBYSCORE ~~results +inf 1 WITHSCORES LIMIT 25`.
+* Time complexity: O(log(N)) with N being the number of elements in the ~~results sorted set.
 
-Finally, go through each snippet and get the stringified JSON data with a simple `GET [snippet index]`. (Time complexity: This step is O(1) because the maximum possible number of snippets to GET is 25.)
+Finally, go through each snippet and get the stringified JSON data with a simple `GET [snippet index]`.
+* Time complexity: O(1), because the LIMIT on the number of snippets to GET is 25.
 
 # Use cases
 
