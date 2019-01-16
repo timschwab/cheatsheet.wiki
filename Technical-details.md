@@ -79,15 +79,17 @@ Next, `~~results`. This is created by the search algorithm and contains a sorted
 
 The goal is for no normal search to ever take more than 100ms.
 
-When a query is received, it is tokenized, using whitespace as a separator. These tokens should have a precalculated sorted set of snippet indices and scores. So, we just combine all of those entries. If the search query had two tokens, the command would look like this: `ZUNIONSTORE ~~results 2 scores-[first token] scores-[second token]`.
+When a query is received, it is tokenized using the above process. The resulting tokens should have a precalculated sorted set of snippets and scores. So, we just combine all of those entries. If the search query had two tokens, the command would look like this: `ZUNIONSTORE ~~results 2 [first token]-scores [second token]-scores`. (Time complexity: O(N)+O(M log(M)) with N being the sum of the sizes of the input sorted sets, and M being the number of elements in the resulting sorted set.)
 
-Get the resulting snippet indices with this command: `ZREVRANGEBYSCORE ~~results +inf 1 WITHSCORES LIMIT 25`.
+Get the resulting snippet indices with this command: `ZREVRANGEBYSCORE ~~results +inf 1 WITHSCORES LIMIT 25`. (Time complexity: O(log(N)) with N being the number of elements in the sorted set.)
 
-Finally, go through each snippet and get the stringified JSON data with a simple `GET [snippet index]`.
+Finally, go through each snippet and get the stringified JSON data with a simple `GET [snippet index]`. (Time complexity: This step is O(1) because the maximum possible number of snippets to GET is 25.)
 
 # Use cases
 
-four main cases (CRUD), four rare cases
+Four main cases (CRUD), four rare cases
+
+## Main
 
 - create a snippet
 	- type in problem description
@@ -99,7 +101,7 @@ four main cases (CRUD), four rare cases
 - find (retrieve) a snippet
 	- type in description of problem
 	- quickly finds top results - see above
-- update a snippet
+- edit (update) a snippet
 	- How it one day should work:
 		- observe the delta and change redis accordingly
 		- push changes to remote sheet
@@ -111,6 +113,9 @@ four main cases (CRUD), four rare cases
 	- go through all the keywords in the snippet and remove it from the sets
 	- push changes to remote sheet
 	- allow change to be undone for 24 hours
+
+## Rare
+
 - install sheet
 	- turn the json into the redis sets
 - uninstall sheet
