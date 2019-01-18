@@ -77,7 +77,7 @@ Next, `~~results`. This is created by the search algorithm and contains a sorted
 
 # Searching
 
-The goal is for no normal search to ever take more than 100ms.
+The goal is for no search to ever take more than 100ms (except for stress tests).
 
 When a query is received, it is tokenized using the above process. The resulting tokens should have a precalculated sorted set of snippets and scores. So, we just combine all of those entries. If the search query had two tokens, the command would look like this: `ZUNIONSTORE ~~results 2 [first token]-scores [second token]-scores`.
 * Time complexity: `O(S) + O(R log(R))` with `S` being the sum of the sizes of the input token score sorted sets, and `R` being the number of elements in the resulting ~~results sorted set.
