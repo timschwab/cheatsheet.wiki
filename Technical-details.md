@@ -90,11 +90,21 @@ Finally, go through each snippet and get the stringified JSON data with a simple
 
 ## Total time complexity
 
-So, the total complexity of the algorithm is `O(S) + O(R log(R)) + O(log(R)) + O(1)` = `O(S) + O(R+1 log(R))` = `O(S) + O(R log(R))`, which is exactly the same complexity as the first step. So, that first step of the search algorithm is the bottleneck. Also, note that R >= S. Therefore, `O(S) + O(R log(R))` resolves further to `O(R log(R))`. So the real bottleneck is the size of the `~~result` sorted set.
+So, the total complexity of the algorithm is `O(S) + O(R log(R)) + O(log(R)) + O(1)` = `O(S) + O(R+1 log(R))` = `O(S) + O(R log(R))`, which is exactly the same complexity as the first step. So, that first step of the search algorithm is the bottleneck.
 
-Is this a restrictive bottleneck? It definitely could be, yes. If the user searches for two terms that are used 1000s of times but never together, the resulting ~~result would be the number of times they are used added together. This is not a horrible result but on enterprise scale systems where some terms can be used 1000000s of times, this would be unworkable. Remember that CheatSheet indexes the solution for terms, so if a very common word like "of" is not removed from the indexing process and it gets searched for, it could definitely be an issue.
+Is this a restrictive bottleneck? It definitely could be, yes. If the user searches for two terms that are used 1000s of times but never together, then R = S, so the complexity is `O(S log(S))`. This is not a horrible result but on enterprise scale systems where some terms can be used 1000000s of times, this would be unworkable. Remember that CheatSheet indexes the solution for terms, so if a very common word like "of" is not removed from the indexing process and it gets searched for, it could definitely be an issue.
 
-Perhaps some sort of caching could mitigate this, but that will take further thought. Or perhaps if a scored term has > 10000 results, then we rescore without the solution index. Then if it has > 10000 results again with only the keywords and problem, then we rescore with only the keywords. If it still has > 10000 results, then we keep it and figure out other ways of getting speed-up.
+## Possible methods of getting speed-up
+
+Some sort of caching could mitigate this, potentially. For every search query, created a new redis key that contains the results and that expires in 48 hours, or upon a user refresh. When a search comes in, first check the cache. If it is there, use it. Otherwise, do the normal search.
+
+If a scored term has > 10000 results, then we rescore without the solution index. Then if it has > 10000 results again with only the keywords and problem, then we rescore with only the keywords. If it still has > 10000 results, then we keep it and figure out other ways of getting speed-up.
+
+After scoring the results, get the top 1000 results and store them in a new redis set: `[token]-scores-ranked`, and search on this limited set instead of the entire `[token]-scores`. This would give an upper bound on S, therefore also an upper bound on R: 1000 * number of search tokens. I would guess this would be enough be redis to be quite performant.
+
+## Future features
+
+One day we really should account for common spelling mistakes. Each term would go to a mapping table, and if it is a misspelled word, translate it and keep track of the translation, alerting the user.
 
 # Use cases
 
