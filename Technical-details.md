@@ -90,7 +90,7 @@ Finally, go through each snippet and get the stringified JSON data with a simple
 
 ## Total time complexity
 
-So, the total complexity of the algorithm is `O(S) + O(R log(R)) + O(log(R)) + O(1)` = `O(S) + O(R+1 log(R))` = `O(S) + O(R log(R))`, which is exactly the same complexity as the first step. So, that first step of the search algorithm is the bottleneck. Also, note that R >= S. Therefore, `O(S) + O(R log(R))` resolves further to `O(R log(R))`. So the real bottleneck is the size of the ~~result sorted set.
+So, the total complexity of the algorithm is `O(S) + O(R log(R)) + O(log(R)) + O(1)` = `O(S) + O(R+1 log(R))` = `O(S) + O(R log(R))`, which is exactly the same complexity as the first step. So, that first step of the search algorithm is the bottleneck. Also, note that R >= S. Therefore, `O(S) + O(R log(R))` resolves further to `O(R log(R))`. So the real bottleneck is the size of the `~~result` sorted set.
 
 Is this a restrictive bottleneck? It definitely could be, yes. If the user searches for two terms that are used 1000s of times but never together, the resulting ~~result would be the number of times they are used added together. This is not a horrible result but on enterprise scale systems where some terms can be used 1000000s of times, this would be unworkable. Remember that CheatSheet indexes the solution for terms, so if a very common word like "of" is not removed from the indexing process and it gets searched for, it could definitely be an issue.
 
