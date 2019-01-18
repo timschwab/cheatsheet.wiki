@@ -80,13 +80,21 @@ Next, `~~results`. This is created by the search algorithm and contains a sorted
 The goal is for no normal search to ever take more than 100ms.
 
 When a query is received, it is tokenized using the above process. The resulting tokens should have a precalculated sorted set of snippets and scores. So, we just combine all of those entries. If the search query had two tokens, the command would look like this: `ZUNIONSTORE ~~results 2 [first token]-scores [second token]-scores`.
-* Time complexity: O(N)+O(M log(M)) with N being the sum of the sizes of the input token score sorted sets, and M being the number of elements in the resulting ~~results sorted set.
+* Time complexity: `O(S) + O(R log(R))` with `S` being the sum of the sizes of the input token score sorted sets, and `R` being the number of elements in the resulting ~~results sorted set.
 
 Get the resulting snippet indices with this command: `ZREVRANGEBYSCORE ~~results +inf 1 WITHSCORES LIMIT 25`.
-* Time complexity: O(log(N)) with N being the number of elements in the ~~results sorted set.
+* Time complexity: `O(log(R))` with `R` being the number of elements in the ~~results sorted set.
 
 Finally, go through each snippet and get the stringified JSON data with a simple `GET [snippet index]`.
-* Time complexity: O(1), because the LIMIT on the number of snippets to GET is 25.
+* Time complexity: `O(1)`, because the `LIMIT` on the number of snippets to `GET` is 25.
+
+## Total time complexity
+
+So, the total complexity of the algorithm is `O(S) + O(R log(R)) + O(log(R)) + O(1)` = `O(S) + O(R+1 log(R))` = `O(S) + O(R log(R))`, which is exactly the same complexity as the first step. So, that first step of the search algorithm is the bottleneck. Also, note that R >= S. Therefore, `O(S) + O(R log(R))` resolves further to `O(R log(R))`. So the real bottleneck is the size of the ~~result sorted set.
+
+Is this a restrictive bottleneck? It definitely could be, yes. If the user searches for two terms that are used 1000s of times but never together, the resulting ~~result would be the number of times they are used added together. This is not a horrible result but on enterprise scale systems where some terms can be used 1000000s of times, this would be unworkable. Remember that CheatSheet indexes the solution for terms, so if a very common word like "of" is not removed from the indexing process and it gets searched for, it could definitely be an issue.
+
+Perhaps some sort of caching could mitigate this, but that will take further thought. Or perhaps if a scored term has > 10000 results, then we rescore without the solution index. Then if it has > 10000 results again with only the keywords and problem, then we rescore with only the keywords. If it still has > 10000 results, then we keep it and figure out other ways of getting speed-up.
 
 # Use cases
 
