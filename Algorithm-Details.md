@@ -69,18 +69,15 @@ One day we really should account for common spelling mistakes. Each term would g
 
 # Tokenizing process
 
-- lowercase everything (including keywords)
-- turn unneeded characters into whitespace
+- Lowercase everything (including keywords)
+- Turn unneeded characters into whitespace
 	- replace(/[^\s\da-z]|(\s)/g, " ") - from list of allowed characters
-- get rid of unneeded words
+- Get rid of unneeded words
 	- replace(/\b(the)\b|\b(and)\b|\b(is)\b|\b(to)\b|\b(by)\b|\b(is)\b|\b(in)\b|\b(with)\b/g, "") - built from list of ignored words
-- get rid of unneeded whitespace
+- Get rid of unneeded whitespace
 	- replace(/\s+/g, " ")
-- end up with just tokens separated by spaces
+- End up with just tokens separated by spaces
 	- split(" ")
-- add to Redis
-- recalcuate scores
-- (potentially in the future, only keep the top 100 to make the search faster)
 
 # Indexing process
 
