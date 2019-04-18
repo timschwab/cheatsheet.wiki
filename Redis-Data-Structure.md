@@ -24,7 +24,19 @@ This is the core, atomic data structure that governs everything. Everything is b
 
 ## Redis data
 
-To store this data and quickly manipulate it, there are four groups of redis data.
+All of our data is stored in Redis. There are several groups of redis data that CheatSheet uses.
+
+### Quick summation of all the data
+
+* [snippet id (number)]
+* [snippet id]-problem-tokens
+* [snippet id]-answer-tokens
+* [keyword]-keywords
+* [keyword]-answers
+* [keyword]-problems
+* [keyword]-scores
+* ~~counter
+* ~~results
 
 ### Snippet
 
@@ -37,11 +49,11 @@ get 1
 
 ### Indices
 
-When a snippet is added, it gets tokenized and indexed right away. The result of this indexing is three groups of redis sets. For every keyword from the snippet, the index of the snippet gets added to a redis set named `[keyword]-keywords`. If the set doesn't exist, it gets created here. For every token from the snippet problem, the index of the snippet gets added to `[token]-problems`. Same thing for the tokens for the solution - they create `[token]-solutions`.
+When a snippet is added, it gets tokenized and indexed right away. The result of this indexing is three groups of redis sets. For every keyword from the snippet, the index of the snippet gets added to a redis set named `[keyword]-keywords`. If the set doesn't exist during the tokenization process, it gets created. For every token from the snippet problem, the index of the snippet gets added to `[token]-problems`. Same thing for the tokens for the solution - they create `[token]-solutions`.
 
 ### Searchable scores
 
-When the new snippet is completely added to redis, indices and all, CheatSheet recalculates the scores for all the search terms it touched. These are stored in sorted sets named like so: `[token]-scores`. These are what actually get used by the search algorithm.
+After the snippet's tokens are added, CheatSheet recalculates the scores for all the search terms it touched. These are stored in sorted sets named like so: `[token]-scores`. These are what actually get used by the search algorithm.
 
 ### Tokenizing history
 
@@ -57,7 +69,9 @@ Next, `~~results`. This is created by the search algorithm and contains a sorted
 
 ## Settings
 
-- list of ignored words
+The settings are stored in settings.json. Here are all the settings so far:
+
+- list of ignored words in tokens
 - list of allowed characters in tokens
 - keyword/problem/solution weights
-- amount of time to permanently delete snippet
+- amount of time to keep a dropped snippet
