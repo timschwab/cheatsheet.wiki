@@ -1,3 +1,17 @@
+# Add a snippet
+
+# Drop a snippet
+
+# View dropped snippets
+
+# Restore a snippet
+
+# Destroy a snippet
+
+# Edit a snippet
+
+# Search a snippet
+
 # Tokenizing process
 
 - lowercase everything (including keywords)
@@ -12,6 +26,10 @@
 - add to redis
 - recalcuate scores
 - (potentially in the future, only keep the top 100 to make the search faster)
+
+# Indexing process
+
+# Scoring process
 
 # Searching
 
