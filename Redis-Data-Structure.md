@@ -37,6 +37,7 @@ All of our data is stored in Redis. There are several groups of redis data that 
 * [keyword]-scores
 * ~~counter
 * ~~results
+* ~~recently-deleted
 
 ### Snippet
 
@@ -66,6 +67,8 @@ To address this, there are two other redis sets for every snippet. They store th
 There are several special system keys that are kept in redis. They all begin with `~~`. The first is `~~counter`. This is a simple counter string that is used to create snippet IDs.
 
 Next, `~~results`. This is created by the search algorithm and contains a sorted set of the snippet indices that get returned as the result of a search. The weight of a member is the likelihood that it is what the user searched for.
+
+Finally, a sorted set named `~~recently-deleted`. This stores all of the dropped snippets. The score of an element is the time it was added.
 
 ## Settings
 
