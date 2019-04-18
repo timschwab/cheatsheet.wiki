@@ -2,7 +2,7 @@
 
 ## Snippets
 
-The data that we are storing and searching is essentially a list of snippets. A snippet is an object that contains a list of string keywords, a string problem, and a string solution. So, the data could look like this:
+The data that we are storing and searching is essentially a list of snippets. A snippet is an object that contains a list of string keywords, a string problem, and a string solution. So, the data could be represented in JSON like this:
 
 ```
 [
@@ -19,6 +19,8 @@ The data that we are storing and searching is essentially a list of snippets. A 
 	...
 ]
 ```
+
+This is the core, atomic data structure that governs everything. Everything is based on getting, viewing, searching, editing, deleting, etc these snippets.
 
 ## Redis data
 
